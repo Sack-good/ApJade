@@ -141,8 +141,9 @@
                 android:textAppearance="?attr/textAppearanceBodySmall"
                 android:textColor="@color/texto_secundario" />
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnGuardar"
+                style="@style/Jade.Boton"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="24dp"

@@ -18,8 +18,11 @@
         android:id="@+id/tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:tabIndicatorColor="@color/naranja"
-        app:tabSelectedTextColor="@color/jade"
+        android:background="@color/fondo"
+        app:tabIndicatorColor="@color/naranja_inicio"
+        app:tabIndicatorFullWidth="false"
+        app:tabIndicatorHeight="3dp"
+        app:tabSelectedTextColor="@color/naranja_inicio"
         app:tabTextColor="@color/texto_secundario">
 
         <com.google.android.material.tabs.TabItem
@@ -105,8 +108,9 @@
                     android:inputType="textCapSentences" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnRegistrar"
+                style="@style/Jade.Boton"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="24dp"

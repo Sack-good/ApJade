@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Paleta tomada de los bocetos del informe -->
-    <color name="jade">#00796B</color>
-    <color name="jade_oscuro">#004D40</color>
-    <color name="jade_claro">#E0F2F1</color>
-    <color name="naranja">#F57C00</color>
-    <color name="rojo_alerta">#D32F2F</color>
-    <color name="rojo_fondo">#FDECEC</color>
-    <color name="fondo">#FAFAFA</color>
-    <color name="texto_secundario">#5F6B6A</color>
+    <!-- Paleta oscura con degradados (estilo "dashboard") -->
+    <color name="fondo">#0B0E33</color>
+    <color name="superficie">#161B52</color>
+    <color name="superficie_alta">#1F2566</color>
+    <color name="contorno">#3B4196</color>
+    <color name="texto">#FFFFFF</color>
+    <color name="texto_secundario">#9AA1EE</color>
+
+    <color name="azul_inicio">#3D4BFF</color>
+    <color name="azul_fin">#121A9E</color>
+    <color name="jade_inicio">#1DE9B6</color>
+    <color name="jade">#00897B</color>
+    <color name="naranja_inicio">#FFC93C</color>
+    <color name="naranja">#FF8A00</color>
+    <color name="rosa_inicio">#FF5C9E</color>
+    <color name="rosa">#E6006B</color>
+
+    <color name="rojo_fondo">#3A1240</color>
     <color name="blanco">#FFFFFF</color>
+    <color name="negro_suave">#1A1A2E</color>
 </resources>

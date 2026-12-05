@@ -33,6 +33,24 @@ abstract class InventarioDao {
     @Query("SELECT COUNT(*) FROM productos")
     abstract suspend fun contarProductos(): Int
 
+    @Query("SELECT COUNT(*) FROM productos")
+    abstract fun observarCantidadProductos(): Flow<Int>
+
+    @Query("SELECT COALESCE(SUM(stock), 0) FROM productos")
+    abstract fun observarTotalUnidades(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM movimientos")
+    abstract fun observarCantidadMovimientos(): Flow<Int>
+
+    /** Unidades que entraron o salieron desde [desdeMillis] (sin contar el inventario inicial). */
+    @Query(
+        """
+        SELECT COALESCE(SUM(cantidad), 0) FROM movimientos
+        WHERE direccion = :direccion AND fecha >= :desdeMillis AND tipo != 'Inventario inicial'
+        """
+    )
+    abstract fun observarUnidadesDesde(direccion: String, desdeMillis: Long): Flow<Int>
+
     @Query("SELECT * FROM productos WHERE id = :id")
     abstract suspend fun obtenerProducto(id: Long): Producto?
 

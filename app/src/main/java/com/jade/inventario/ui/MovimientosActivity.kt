@@ -64,7 +64,9 @@ class MovimientosActivity : AppCompatActivity() {
         binding.tilProcedencia.hint = getString(if (esEntrada) R.string.procedencia_opcional else R.string.destino_opcional)
         binding.tilProcedencia.helperText = getString(if (esEntrada) R.string.ayuda_procedencia else R.string.ayuda_destino)
         binding.btnRegistrar.text = getString(if (esEntrada) R.string.registrar_entrada else R.string.registrar_salida)
-        binding.btnRegistrar.setBackgroundColor(getColor(if (esEntrada) R.color.jade else R.color.naranja))
+        binding.btnRegistrar.setBackgroundResource(
+            if (esEntrada) R.drawable.bg_grad_jade_pildora else R.drawable.bg_grad_naranja_pildora
+        )
         binding.tilCantidad.error = null
     }
 

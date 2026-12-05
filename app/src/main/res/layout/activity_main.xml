@@ -1,225 +1,372 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical">
+    android:background="@color/fondo"
+    android:fitsSystemWindows="true">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Jade.Toolbar"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:title="@string/app_name" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        <!-- Cabecera azul con el nombre de la tienda y dos indicadores -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_header"
+            android:elevation="8dp"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                style="@style/Jade.Toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:title="@string/app_name" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-6dp"
+                android:gravity="center"
+                android:text="@string/control_inventario"
+                android:textColor="@color/texto_secundario" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/entradas_hoy"
+                        android:textColor="@color/texto_secundario" />
+
+                    <TextView
+                        android:id="@+id/txtStatEntradas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/blanco"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/texto_secundario" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/salidas_hoy"
+                        android:textColor="@color/texto_secundario" />
+
+                    <TextView
+                        android:id="@+id/txtStatSalidas"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/blanco"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="12dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="8dp"
-                android:text="@string/control_inventario"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textColor="@color/texto_secundario" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-            <com.google.android.material.card.MaterialCardView
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp">
+            <FrameLayout
                 android:id="@+id/cardProductos"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_margin="8dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/jade_claro"
-                app:cardCornerRadius="16dp"
-                app:strokeColor="@color/jade"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_icono_circulo"
-                        android:importantForAccessibility="no"
-                        android:padding="14dp"
-                        android:src="@drawable/ic_inventario"
-                        app:tint="@color/blanco" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center"
-                        android:text="@string/productos"
-                        android:textAppearance="?attr/textAppearanceTitleSmall"
-                        android:textColor="@color/jade_oscuro" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardMovimientos"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_margin="8dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/jade_claro"
-                app:cardCornerRadius="16dp"
-                app:strokeColor="@color/jade"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_icono_circulo"
-                        android:importantForAccessibility="no"
-                        android:padding="14dp"
-                        android:src="@drawable/ic_movimientos"
-                        app:tint="@color/blanco" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center"
-                        android:text="@string/entradas_salidas"
-                        android:textAppearance="?attr/textAppearanceTitleSmall"
-                        android:textColor="@color/jade_oscuro" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-            </LinearLayout>
-
-            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardExistencias"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_margin="8dp"
-                android:layout_weight="1"
+                android:layout_height="118dp"
+                android:layout_marginTop="16dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="@color/jade_claro"
-                app:cardCornerRadius="16dp"
-                app:strokeColor="@color/jade"
-                app:strokeWidth="1dp">
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="12dp">
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_azul"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
 
                     <ImageView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_icono_circulo"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:background="@drawable/bg_circulo_blanco"
                         android:importantForAccessibility="no"
-                        android:padding="14dp"
-                        android:src="@drawable/ic_buscar"
-                        app:tint="@color/blanco" />
+                        android:padding="18dp"
+                        android:src="@drawable/ic_peluche"
+                        app:tint="@color/azul_fin" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_weight="1"
                         android:gravity="center"
-                        android:text="@string/existencias"
-                        android:textAppearance="?attr/textAppearanceTitleSmall"
-                        android:textColor="@color/jade_oscuro" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtNumProductos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="36sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/productos"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+                    </LinearLayout>
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-            <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
-            <com.google.android.material.card.MaterialCardView
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_naranja"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/cardMovimientos"
+                android:layout_width="match_parent"
+                android:layout_height="118dp"
+                android:layout_marginTop="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_jade"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
+
+                    <ImageView
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:background="@drawable/bg_circulo_blanco"
+                        android:importantForAccessibility="no"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_movimientos"
+                        app:tint="@color/jade" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtNumMovimientos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="36sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/entradas_salidas"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_rosa"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/cardExistencias"
+                android:layout_width="match_parent"
+                android:layout_height="118dp"
+                android:layout_marginTop="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_naranja"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
+
+                    <ImageView
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:background="@drawable/bg_circulo_blanco"
+                        android:importantForAccessibility="no"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_buscar"
+                        app:tint="@color/naranja" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtNumExistencias"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="36sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/existencias"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_azul"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
+            <FrameLayout
                 android:id="@+id/cardAlertas"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
-                android:layout_margin="8dp"
+                android:layout_height="118dp"
+                android:layout_marginTop="16dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="@color/jade_claro"
-                app:cardCornerRadius="16dp"
-                app:strokeColor="@color/jade"
-                app:strokeWidth="1dp">
+                android:foreground="?attr/selectableItemBackground">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="12dp">
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_rosa"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
 
                     <ImageView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_icono_circulo"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:background="@drawable/bg_circulo_blanco"
                         android:importantForAccessibility="no"
-                        android:padding="14dp"
+                        android:padding="18dp"
                         android:src="@drawable/ic_alerta"
-                        app:tint="@color/blanco" />
+                        app:tint="@color/rosa" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_weight="1"
                         android:gravity="center"
-                        android:text="@string/alertas_stock_bajo"
-                        android:textAppearance="?attr/textAppearanceTitleSmall"
-                        android:textColor="@color/jade_oscuro" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-                <TextView
-                    android:id="@+id/txtContadorAlertas"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="top|end"
-                    android:layout_margin="2dp"
-                    android:background="@drawable/bg_badge"
-                    android:elevation="4dp"
-                    android:gravity="center"
-                    android:textColor="@color/blanco"
-                    android:textStyle="bold"
-                    android:visibility="gone"
-                   
-                    android:text="0" />
-            </FrameLayout>
-            </LinearLayout>
+                        android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/txtResumen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="8dp"
-                android:textColor="@color/texto_secundario" />
+                        <TextView
+                            android:id="@+id/txtContadorAlertas"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="36sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/alertas_stock_bajo"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_naranja"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
         </LinearLayout>
-    </ScrollView>
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

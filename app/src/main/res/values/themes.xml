@@ -1,29 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Jade" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/jade</item>
-        <item name="colorOnPrimary">@color/blanco</item>
-        <item name="colorPrimaryContainer">@color/jade_claro</item>
-        <item name="colorOnPrimaryContainer">@color/jade_oscuro</item>
-        <item name="colorSecondary">@color/naranja</item>
+    <style name="Theme.Jade" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/naranja_inicio</item>
+        <item name="colorOnPrimary">@color/negro_suave</item>
+        <item name="colorPrimaryContainer">@color/naranja</item>
+        <item name="colorOnPrimaryContainer">@color/blanco</item>
+        <item name="colorSecondary">@color/rosa_inicio</item>
         <item name="colorOnSecondary">@color/blanco</item>
-        <item name="colorError">@color/rojo_alerta</item>
+        <item name="colorSecondaryContainer">@color/rosa</item>
+        <item name="colorOnSecondaryContainer">@color/blanco</item>
+        <item name="colorError">@color/rosa_inicio</item>
         <item name="android:colorBackground">@color/fondo</item>
-        <item name="android:statusBarColor">@color/jade_oscuro</item>
+        <item name="colorSurface">@color/fondo</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorSurfaceContainerLowest">@color/fondo</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie_alta</item>
+        <item name="colorSurfaceContainerHighest">@color/superficie_alta</item>
+        <item name="colorOutline">@color/contorno</item>
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
     </style>
 
     <style name="Jade.Toolbar" parent="Widget.Material3.Toolbar">
-        <item name="android:background">@color/jade</item>
+        <item name="android:background">@color/fondo</item>
+        <item name="titleCentered">true</item>
+        <item name="titleTextAppearance">@style/Jade.TituloBarra</item>
         <item name="titleTextColor">@color/blanco</item>
         <item name="navigationIconTint">@color/blanco</item>
         <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
     </style>
 
+    <style name="Jade.TituloBarra" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="Jade.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="android:layout_marginTop">12dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/naranja_inicio</item>
     </style>
 
     <style name="Jade.Campo.Desplegable" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
         <item name="android:layout_marginTop">12dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/naranja_inicio</item>
+    </style>
+
+    <!-- Botón con degradado naranja y forma de píldora -->
+    <style name="Jade.Boton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_grad_naranja_pildora</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+
+    <style name="Jade.Pildora">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

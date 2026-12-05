@@ -7,10 +7,15 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.jade.inventario.R
 import com.jade.inventario.data.DatosEjemplo
+import com.jade.inventario.data.TipoMovimiento
 import com.jade.inventario.databinding.ActivityMainBinding
 import kotlinx.coroutines.launch
+import java.util.Calendar
 
-/** Pantalla de inicio (Figura 1 del informe): cuatro accesos y contador de alertas. */
+/**
+ * Pantalla de inicio (Figura 1 del informe): cabecera con las entradas y salidas del día
+ * y cuatro tarjetas de acceso, cada una con su número (la de alertas cuenta los productos por reponer).
+ */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -42,18 +47,30 @@ class MainActivity : AppCompatActivity() {
             startActivity(ExistenciasActivity.intent(this, soloStockBajo = true))
         }
 
-        // El número rojo se actualiza solo cada vez que cambia el stock.
+        // Todos los números se actualizan solos cada vez que cambia la base de datos.
+        observar(dao.observarCantidadProductos()) { binding.txtNumProductos.text = it.toString() }
+        observar(dao.observarCantidadMovimientos()) { binding.txtNumMovimientos.text = it.toString() }
+        observar(dao.observarTotalUnidades()) { binding.txtNumExistencias.text = it.toString() }
         observar(dao.contarStockBajo()) { cantidad ->
             binding.txtContadorAlertas.text = cantidad.toString()
-            binding.txtContadorAlertas.visibility = if (cantidad > 0) android.view.View.VISIBLE else android.view.View.GONE
-            binding.cardAlertas.contentDescription =
-                getString(R.string.alertas_stock_bajo) + ": " + cantidad
+            binding.cardAlertas.contentDescription = getString(R.string.alertas_stock_bajo) + ": " + cantidad
         }
-        observar(dao.observarProductos()) { productos ->
-            val unidades = productos.sumOf { it.stock }
-            binding.txtResumen.text = "${productos.size} productos registrados · $unidades unidades en total"
+
+        val hoy = inicioDelDia()
+        observar(dao.observarUnidadesDesde(TipoMovimiento.ENTRADA, hoy)) {
+            binding.txtStatEntradas.text = it.toString()
+        }
+        observar(dao.observarUnidadesDesde(TipoMovimiento.SALIDA, hoy)) {
+            binding.txtStatSalidas.text = it.toString()
         }
     }
+
+    private fun inicioDelDia(): Long = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
 
     private fun cargarEjemplo() {
         lifecycleScope.launch {

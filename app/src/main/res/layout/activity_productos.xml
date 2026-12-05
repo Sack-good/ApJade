@@ -53,5 +53,6 @@
         app:icon="@drawable/ic_agregar"
         app:iconTint="@color/blanco"
         android:textColor="@color/blanco"
-        app:backgroundTint="@color/naranja" />
+        app:backgroundTint="@color/naranja"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

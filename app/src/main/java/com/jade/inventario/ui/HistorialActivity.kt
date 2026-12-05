@@ -45,7 +45,7 @@ class HistorialActivity : AppCompatActivity() {
 
         class VH(val b: ItemMovimientoBinding) : RecyclerView.ViewHolder(b.root)
 
-        private val formatoFecha = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale("es", "PE"))
+        private val formatoFecha = SimpleDateFormat("dd MMM yyyy\nHH:mm", Locale("es", "PE"))
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
             VH(ItemMovimientoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
@@ -63,7 +63,11 @@ class HistorialActivity : AppCompatActivity() {
             holder.b.txtFecha.text = formatoFecha.format(Date(m.fechaMillis))
             holder.b.txtCantidad.text = (if (entrada) "+" else "−") + m.cantidad
             holder.b.txtCantidad.setTextColor(
-                ContextCompat.getColor(ctx, if (entrada) R.color.jade else R.color.naranja)
+                ContextCompat.getColor(ctx, if (entrada) R.color.jade_inicio else R.color.naranja_inicio)
+            )
+            holder.b.imgIcono.setImageResource(if (entrada) R.drawable.ic_entrada else R.drawable.ic_salida)
+            holder.b.imgIcono.setBackgroundResource(
+                if (entrada) R.drawable.bg_circulo_jade else R.drawable.bg_circulo_naranja
             )
         }
 

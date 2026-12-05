@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">Importaciones Jade</string>
     <string name="control_inventario">Control de inventario</string>
+    <string name="unidades_corto">unidades</string>
+    <string name="entradas_hoy">Entradas hoy</string>
+    <string name="salidas_hoy">Salidas hoy</string>
 
     <string name="productos">Productos</string>
     <string name="entradas_salidas">Entradas y salidas</string>

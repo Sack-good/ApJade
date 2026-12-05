@@ -1,9 +1,11 @@
 package com.jade.inventario.ui
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -13,7 +15,7 @@ import com.jade.inventario.data.stockBajo
 import com.jade.inventario.databinding.ItemProductoBinding
 
 /**
- * Lista de productos con su stock. Los que tienen stock bajo se pintan en rojo
+ * Lista de productos con su stock. Los que tienen stock bajo se resaltan en rosa/rojo
  * y muestran la etiqueta "Stock bajo" (Figura 4 del informe).
  */
 class ProductoAdapter(
@@ -38,14 +40,16 @@ class ProductoAdapter(
         b.txtStock.text = producto.stock.toString()
 
         if (producto.stockBajo) {
-            b.tarjeta.setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.rojo_fondo))
-            b.tarjeta.strokeColor = ContextCompat.getColor(ctx, R.color.rojo_alerta)
-            b.txtStock.setTextColor(ContextCompat.getColor(ctx, R.color.rojo_alerta))
+            b.tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_alerta)
+            b.imgIcono.setBackgroundResource(R.drawable.bg_circulo_rosa)
+            ImageViewCompat.setImageTintList(b.imgIcono, ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.blanco)))
+            b.txtStock.setTextColor(ContextCompat.getColor(ctx, R.color.rosa_inicio))
             b.txtEtiquetaStockBajo.visibility = View.VISIBLE
         } else {
-            b.tarjeta.setCardBackgroundColor(ContextCompat.getColor(ctx, R.color.blanco))
-            b.tarjeta.strokeColor = 0xFFDDDDDD.toInt()
-            b.txtStock.setTextColor(ContextCompat.getColor(ctx, R.color.jade))
+            b.tarjeta.setBackgroundResource(R.drawable.bg_tarjeta)
+            b.imgIcono.setBackgroundResource(R.drawable.bg_circulo_blanco)
+            ImageViewCompat.setImageTintList(b.imgIcono, ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.naranja)))
+            b.txtStock.setTextColor(ContextCompat.getColor(ctx, R.color.naranja_inicio))
             b.txtEtiquetaStockBajo.visibility = View.GONE
         }
         b.tarjeta.setOnClickListener { alTocar(producto) }
