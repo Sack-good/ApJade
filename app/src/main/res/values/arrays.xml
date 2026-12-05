@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sugerencias de los desplegables; el encargado también puede escribir otro valor -->
+    <string-array name="modelos">
+        <item>Oso</item>
+        <item>Conejo</item>
+        <item>Panda</item>
+        <item>Unicornio</item>
+        <item>Perro</item>
+        <item>Gato</item>
+        <item>Dinosaurio</item>
+        <item>Personaje</item>
+        <item>Otro</item>
+    </string-array>
+    <string-array name="tamanos">
+        <item>15 cm</item>
+        <item>20 cm</item>
+        <item>25 cm</item>
+        <item>30 cm</item>
+        <item>40 cm</item>
+        <item>50 cm</item>
+        <item>70 cm</item>
+        <item>100 cm</item>
+    </string-array>
+    <string-array name="tipos_entrada">
+        <item>Compra de importación</item>
+        <item>Compra local</item>
+        <item>Devolución de cliente</item>
+        <item>Otro</item>
+    </string-array>
+    <string-array name="tipos_salida">
+        <item>Venta al por menor</item>
+        <item>Venta al por mayor</item>
+        <item>Venta de exportación</item>
+        <item>Producto dañado</item>
+        <item>Otro</item>
+    </string-array>
+</resources>

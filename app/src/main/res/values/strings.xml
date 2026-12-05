@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Importaciones Jade</string>
+    <string name="control_inventario">Control de inventario</string>
+
+    <string name="productos">Productos</string>
+    <string name="entradas_salidas">Entradas y salidas</string>
+    <string name="existencias">Existencias</string>
+    <string name="alertas_stock_bajo">Alertas de stock bajo</string>
+    <string name="historial">Historial de movimientos</string>
+
+    <string name="registrar_producto">Registrar producto</string>
+    <string name="editar_producto">Editar producto</string>
+    <string name="nombre_producto">Nombre del producto</string>
+    <string name="codigo">Código</string>
+    <string name="modelo">Modelo</string>
+    <string name="tamano">Tamaño</string>
+    <string name="cantidad_inicial">Cantidad inicial</string>
+    <string name="stock_actual">Stock actual</string>
+    <string name="stock_minimo">Stock mínimo</string>
+    <string name="ayuda_stock_minimo">Cuando el stock llegue a este número se mostrará la alerta</string>
+    <string name="ayuda_stock_edicion">El stock solo cambia con entradas y salidas</string>
+    <string name="guardar_producto">Guardar producto</string>
+    <string name="eliminar">Eliminar</string>
+
+    <string name="movimientos">Movimientos</string>
+    <string name="entrada">Entrada</string>
+    <string name="salida">Salida</string>
+    <string name="producto">Producto</string>
+    <string name="cantidad">Cantidad</string>
+    <string name="tipo_movimiento">Tipo de movimiento</string>
+    <string name="procedencia_opcional">Procedencia (opcional)</string>
+    <string name="destino_opcional">Destino (opcional)</string>
+    <string name="ayuda_procedencia">Ej.: proveedor o ciudad de origen</string>
+    <string name="ayuda_destino">Ej.: cliente o ciudad de destino</string>
+    <string name="registrar_entrada">Registrar entrada</string>
+    <string name="registrar_salida">Registrar salida</string>
+
+    <string name="buscar_producto">Buscar por nombre o código</string>
+    <string name="todos">Todos</string>
+    <string name="stock_bajo">Stock bajo</string>
+
+    <string name="sin_productos">Aún no hay productos.\nToca + para registrar el primero.</string>
+    <string name="sin_resultados">No hay productos que coincidan.</string>
+    <string name="sin_stock_bajo">Ningún producto tiene stock bajo.</string>
+    <string name="sin_movimientos">Todavía no hay movimientos registrados.</string>
+    <string name="cargar_ejemplo">Cargar datos de ejemplo</string>
+    <string name="ejemplo_cargado">Se cargaron 5 productos de ejemplo</string>
+    <string name="ejemplo_no_vacio">Solo se puede cargar el ejemplo con el inventario vacío</string>
+
+    <string name="error_obligatorio">Campo obligatorio</string>
+    <string name="error_numero">Ingresa un número entero (0 o más)</string>
+    <string name="error_cantidad">Ingresa una cantidad mayor que 0</string>
+    <string name="error_codigo_repetido">Ya existe un producto con ese código</string>
+    <string name="error_elegir_producto">Elige un producto</string>
+    <string name="error_sin_productos">Primero registra al menos un producto</string>
+    <string name="error_stock_insuficiente">No hay suficiente stock: quedan %1$d unidades</string>
+
+    <string name="producto_guardado">Producto guardado</string>
+    <string name="producto_eliminado">Producto eliminado</string>
+    <string name="movimiento_registrado">%1$s registrada. Stock de %2$s: %3$d</string>
+    <string name="aviso_stock_bajo">Atención: %1$s quedó con stock bajo (%2$d)</string>
+    <string name="confirmar_eliminar">¿Eliminar %1$s? También se borrará su historial de movimientos.</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="unidades">%1$d u.</string>
+    <string name="detalle_producto">%1$s · %2$s · %3$s · mín. %4$d</string>
+</resources>

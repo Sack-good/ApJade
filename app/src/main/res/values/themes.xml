@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Jade" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/jade</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+        <item name="colorPrimaryContainer">@color/jade_claro</item>
+        <item name="colorOnPrimaryContainer">@color/jade_oscuro</item>
+        <item name="colorSecondary">@color/naranja</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+        <item name="colorError">@color/rojo_alerta</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/jade_oscuro</item>
+    </style>
+
+    <style name="Jade.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/jade</item>
+        <item name="titleTextColor">@color/blanco</item>
+        <item name="navigationIconTint">@color/blanco</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.Dark.ActionBar</item>
+    </style>
+
+    <style name="Jade.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+
+    <style name="Jade.Campo.Desplegable" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+</resources>

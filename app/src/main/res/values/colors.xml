@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta tomada de los bocetos del informe -->
+    <color name="jade">#00796B</color>
+    <color name="jade_oscuro">#004D40</color>
+    <color name="jade_claro">#E0F2F1</color>
+    <color name="naranja">#F57C00</color>
+    <color name="rojo_alerta">#D32F2F</color>
+    <color name="rojo_fondo">#FDECEC</color>
+    <color name="fondo">#FAFAFA</color>
+    <color name="texto_secundario">#5F6B6A</color>
+    <color name="blanco">#FFFFFF</color>
+</resources>
