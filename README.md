@@ -15,7 +15,7 @@ Proyecto del curso de Aplicaciones Móviles (UCV, 2026).
 | SQLite con Room | Base de datos local, sin internet |
 | JUnit | Pruebas de las reglas de stock |
 
-Requisitos: Android Studio Ladybug (2024.2) o más reciente. El celular o emulador debe tener Android 8.0 (API 26) o superior.
+Requisitos: Android Studio Ladybug (2024.2) o más reciente (probado en Android Studio 2026.1 con JBR 25 y Gradle 9.2.1). El celular o emulador debe tener Android 8.0 (API 26) o superior.
 
 ## Funciones (las 5 operaciones de la lista de cotejo)
 
