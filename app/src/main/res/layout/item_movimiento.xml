@@ -16,7 +16,7 @@
             android:layout_width="2dp"
             android:layout_height="match_parent"
             android:layout_gravity="center_horizontal"
-            android:background="@color/contorno" />
+            android:background="@color/linea" />
 
         <ImageView
             android:id="@+id/imgIcono"
@@ -42,6 +42,8 @@
             android:id="@+id/txtProducto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:textColor="@color/blanco"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -58,6 +60,7 @@
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:gravity="end"
         android:orientation="vertical"
         android:paddingTop="14dp">
@@ -73,7 +76,8 @@
             android:id="@+id/txtFecha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/azul_inicio"
+            android:textColor="@color/texto_secundario"
+            android:maxLines="1"
             android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

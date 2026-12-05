@@ -4,7 +4,8 @@
     <color name="fondo">#0B0E33</color>
     <color name="superficie">#161B52</color>
     <color name="superficie_alta">#1F2566</color>
-    <color name="contorno">#3B4196</color>
+    <color name="contorno">#6F78E0</color>
+    <color name="linea">#3B4196</color>
     <color name="texto">#FFFFFF</color>
     <color name="texto_secundario">#9AA1EE</color>
 
@@ -17,6 +18,8 @@
     <color name="rosa_inicio">#FF5C9E</color>
     <color name="rosa">#E6006B</color>
 
+    <color name="boton_inicio">#FF9800</color>
+    <color name="boton_fin">#F4511E</color>
     <color name="rojo_fondo">#3A1240</color>
     <color name="blanco">#FFFFFF</color>
     <color name="negro_suave">#1A1A2E</color>

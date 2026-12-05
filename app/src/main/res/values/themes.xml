@@ -26,7 +26,8 @@
     </style>
 
     <style name="Jade.Toolbar" parent="Widget.Material3.Toolbar">
-        <item name="android:background">@color/fondo</item>
+        <item name="android:background">@drawable/bg_barra</item>
+        <item name="android:elevation">6dp</item>
         <item name="titleCentered">true</item>
         <item name="titleTextAppearance">@style/Jade.TituloBarra</item>
         <item name="titleTextColor">@color/blanco</item>
@@ -45,6 +46,8 @@
         <item name="boxCornerRadiusBottomStart">14dp</item>
         <item name="boxCornerRadiusBottomEnd">14dp</item>
         <item name="boxStrokeColor">@color/naranja_inicio</item>
+        <item name="boxBackgroundColor">@color/superficie</item>
+        <item name="boxStrokeWidth">1.5dp</item>
     </style>
 
     <style name="Jade.Campo.Desplegable" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
@@ -54,6 +57,8 @@
         <item name="boxCornerRadiusBottomStart">14dp</item>
         <item name="boxCornerRadiusBottomEnd">14dp</item>
         <item name="boxStrokeColor">@color/naranja_inicio</item>
+        <item name="boxBackgroundColor">@color/superficie</item>
+        <item name="boxStrokeWidth">1.5dp</item>
     </style>
 
     <!-- Botón con degradado naranja y forma de píldora -->

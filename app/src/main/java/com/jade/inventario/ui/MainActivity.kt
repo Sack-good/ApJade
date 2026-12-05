@@ -1,9 +1,15 @@
 package com.jade.inventario.ui
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.jade.inventario.R
 import com.jade.inventario.data.DatosEjemplo
@@ -21,9 +27,23 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // La cabecera azul llega hasta arriba, detrás de la hora y la batería.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val paddingCabecera = binding.cabecera.paddingTop
+        val paddingScroll = binding.scroll.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.cabecera.updatePadding(top = paddingCabecera + barras.top)
+            binding.scroll.updatePadding(bottom = paddingScroll + barras.bottom)
+            insets
+        }
 
         binding.toolbar.inflateMenu(R.menu.menu_inicio)
         binding.toolbar.setOnMenuItemClickListener { item ->

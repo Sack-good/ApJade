@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView android:id="@+id/scroll"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo"
-    android:fitsSystemWindows="true">
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,6 +15,7 @@
 
         <!-- Cabecera azul con el nombre de la tienda y dos indicadores -->
         <LinearLayout
+            android:id="@+id/cabecera"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_header"
@@ -155,6 +157,14 @@
                             android:text="@string/productos"
                             android:textColor="@color/blanco"
                             android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="registrados"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -221,6 +231,14 @@
                             android:text="@string/entradas_salidas"
                             android:textColor="@color/blanco"
                             android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="movimientos"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -287,6 +305,14 @@
                             android:text="@string/existencias"
                             android:textColor="@color/blanco"
                             android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="unidades"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -353,6 +379,14 @@
                             android:text="@string/alertas_stock_bajo"
                             android:textColor="@color/blanco"
                             android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="por reponer"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
 

@@ -45,7 +45,7 @@ class HistorialActivity : AppCompatActivity() {
 
         class VH(val b: ItemMovimientoBinding) : RecyclerView.ViewHolder(b.root)
 
-        private val formatoFecha = SimpleDateFormat("dd MMM yyyy\nHH:mm", Locale("es", "PE"))
+        private val formatoFecha = SimpleDateFormat("dd/MM/yy HH:mm", Locale("es", "PE"))
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
             VH(ItemMovimientoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
