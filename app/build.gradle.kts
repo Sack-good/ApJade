@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "com.jade.inventario"
-        minSdk = 24          // Android 7.0 o superior
+        minSdk = 26          // Android 8.0 o superior
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
