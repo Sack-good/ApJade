@@ -8,11 +8,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.jade.inventario.R
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.jade.inventario.data.Repositorio
+import com.jade.inventario.data.Sesion
 import com.jade.inventario.databinding.ActivityExistenciasBinding
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
 
 /**
  * Consulta de existencias y alertas de stock bajo (Figura 4 del informe):
@@ -24,15 +25,23 @@ class ExistenciasActivity : AppCompatActivity() {
     private val textoBusqueda = MutableStateFlow("")
     private val soloStockBajo = MutableStateFlow(false)
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityExistenciasBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (!asegurarSesion()) return
         configurarToolbar(binding.toolbar)
+        binding.toolbar.subtitle = localActual.nombre
+        val localId = localActual.id
 
-        val adapter = ProductoAdapter { producto ->
-            startActivity(ProductoFormActivity.intent(this, producto.id))
+        // Al tocar un producto se ve cuánto hay en cada tienda y almacén.
+        val adapter = ProductoAdapter(localId) { producto ->
+            val detalle = Sesion.locales.joinToString("\n") { "${it.nombre}: ${producto.stockEn(it.id)} u." }
+            MaterialAlertDialogBuilder(this)
+                .setTitle(producto.nombre)
+                .setMessage(detalle + "\n\n" + getString(R.string.total_unidades, producto.stockTotal))
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
         }
         binding.lista.layoutManager = LinearLayoutManager(this)
         binding.lista.adapter = adapter
@@ -48,8 +57,12 @@ class ExistenciasActivity : AppCompatActivity() {
         }
         binding.edtBuscar.doAfterTextChanged { textoBusqueda.value = it?.toString()?.trim().orEmpty() }
 
-        val resultados = combine(textoBusqueda, soloStockBajo) { t, s -> t to s }
-            .flatMapLatest { (texto, bajo) -> dao.buscarProductos(texto, bajo) }
+        val resultados = combine(Repositorio.observarProductos(), textoBusqueda, soloStockBajo) { lista, texto, bajo ->
+            lista.filter { p ->
+                (texto.isEmpty() || p.nombre.contains(texto, ignoreCase = true) || p.codigo.contains(texto, ignoreCase = true)) &&
+                    (!bajo || p.stockBajoEn(localId))
+            }
+        }
 
         observar(resultados) { productos ->
             adapter.submitList(productos)

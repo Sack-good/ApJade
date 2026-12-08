@@ -13,7 +13,7 @@
         android:orientation="vertical"
         android:paddingBottom="24dp">
 
-        <!-- Cabecera azul con el nombre de la tienda y dos indicadores -->
+        <!-- Cabecera azul: usuario, local actual y ventas del día -->
         <LinearLayout
             android:id="@+id/cabecera"
             android:layout_width="match_parent"
@@ -21,7 +21,7 @@
             android:background="@drawable/bg_header"
             android:elevation="8dp"
             android:orientation="vertical"
-            android:paddingBottom="24dp">
+            android:paddingBottom="22dp">
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/toolbar"
@@ -32,17 +32,34 @@
                 app:title="@string/app_name" />
 
             <TextView
+                android:id="@+id/txtUsuario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-6dp"
                 android:gravity="center"
-                android:text="@string/control_inventario"
                 android:textColor="@color/texto_secundario" />
+
+            <TextView
+                android:id="@+id/txtLocal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_chip_local"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:minHeight="36dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/blanco"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_tienda"
+                app:drawableTint="@color/naranja_inicio" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="16dp"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -55,16 +72,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/entradas_hoy"
+                        android:text="@string/ventas_hoy"
                         android:textColor="@color/texto_secundario" />
 
                     <TextView
-                        android:id="@+id/txtStatEntradas"
+                        android:id="@+id/txtStatVentas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textColor="@color/blanco"
-                        android:textSize="30sp"
+                        android:textSize="26sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -83,16 +100,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/salidas_hoy"
+                        android:text="@string/comprobantes_hoy"
                         android:textColor="@color/texto_secundario" />
 
                     <TextView
-                        android:id="@+id/txtStatSalidas"
+                        android:id="@+id/txtStatComprobantes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
                         android:textColor="@color/blanco"
-                        android:textSize="30sp"
+                        android:textSize="26sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -104,86 +121,13 @@
             android:orientation="vertical"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:paddingTop="8dp">
+            android:paddingTop="6dp">
+
             <FrameLayout
-                android:id="@+id/cardProductos"
+                android:id="@+id/cardVenta"
                 android:layout_width="match_parent"
-                android:layout_height="118dp"
-                android:layout_marginTop="16dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginEnd="22dp"
-                    android:background="@drawable/bg_grad_azul"
-                    android:elevation="6dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="18dp"
-                    android:paddingEnd="34dp">
-
-                    <ImageView
-                        android:layout_width="76dp"
-                        android:layout_height="76dp"
-                        android:background="@drawable/bg_circulo_blanco"
-                        android:importantForAccessibility="no"
-                        android:padding="18dp"
-                        android:src="@drawable/ic_peluche"
-                        app:tint="@color/azul_fin" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/txtNumProductos"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="0"
-                            android:textColor="@color/blanco"
-                            android:textSize="36sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/productos"
-                            android:textColor="@color/blanco"
-                            android:textSize="15sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:alpha="0.8"
-                            android:text="registrados"
-                            android:textColor="@color/blanco"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <ImageView
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:background="@drawable/bg_circulo_naranja"
-                    android:elevation="10dp"
-                    android:importantForAccessibility="no"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_flechas"
-                    app:tint="@color/blanco" />
-            </FrameLayout>
-            <FrameLayout
-                android:id="@+id/cardMovimientos"
-                android:layout_width="match_parent"
-                android:layout_height="118dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="108dp"
+                android:layout_marginTop="14dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground">
@@ -200,12 +144,12 @@
                     android:paddingEnd="34dp">
 
                     <ImageView
-                        android:layout_width="76dp"
-                        android:layout_height="76dp"
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
                         android:background="@drawable/bg_circulo_blanco"
                         android:importantForAccessibility="no"
-                        android:padding="18dp"
-                        android:src="@drawable/ic_movimientos"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_venta"
                         app:tint="@color/jade" />
 
                     <LinearLayout
@@ -216,27 +160,104 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/txtNumMovimientos"
+                            android:id="@+id/txtNumCarrito"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/blanco"
-                            android:textSize="36sp"
+                            android:textSize="30sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:text="@string/entradas_salidas"
+                            android:text="@string/nueva_venta"
                             android:textColor="@color/blanco"
                             android:textSize="15sp" />
 
                         <TextView
+                            android:id="@+id/txtNumCarritoSub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.8"
-                            android:text="movimientos"
+                            android:text="@string/boleta_o_factura"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_naranja"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/cardVentas"
+                android:layout_width="match_parent"
+                android:layout_height="108dp"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_azul"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
+
+                    <ImageView
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_circulo_blanco"
+                        android:importantForAccessibility="no"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_comprobante"
+                        app:tint="@color/azul_fin" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtNumVentas"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/comprobantes"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/txtNumVentasSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="@string/emitidos_hoy"
                             android:textColor="@color/blanco"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -253,11 +274,12 @@
                     android:src="@drawable/ic_flechas"
                     app:tint="@color/blanco" />
             </FrameLayout>
+
             <FrameLayout
-                android:id="@+id/cardExistencias"
+                android:id="@+id/cardProductos"
                 android:layout_width="match_parent"
-                android:layout_height="118dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="108dp"
+                android:layout_marginTop="14dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground">
@@ -274,12 +296,12 @@
                     android:paddingEnd="34dp">
 
                     <ImageView
-                        android:layout_width="76dp"
-                        android:layout_height="76dp"
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
                         android:background="@drawable/bg_circulo_blanco"
                         android:importantForAccessibility="no"
-                        android:padding="18dp"
-                        android:src="@drawable/ic_buscar"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_peluche"
                         app:tint="@color/naranja" />
 
                     <LinearLayout
@@ -290,27 +312,28 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/txtNumExistencias"
+                            android:id="@+id/txtNumProductos"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/blanco"
-                            android:textSize="36sp"
+                            android:textSize="30sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:text="@string/existencias"
+                            android:text="@string/productos"
                             android:textColor="@color/blanco"
                             android:textSize="15sp" />
 
                         <TextView
+                            android:id="@+id/txtNumProductosSub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.8"
-                            android:text="unidades"
+                            android:text="@string/registrados"
                             android:textColor="@color/blanco"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -327,11 +350,164 @@
                     android:src="@drawable/ic_flechas"
                     app:tint="@color/blanco" />
             </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/cardMovimientos"
+                android:layout_width="match_parent"
+                android:layout_height="108dp"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_azul"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
+
+                    <ImageView
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_circulo_blanco"
+                        android:importantForAccessibility="no"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_movimientos"
+                        app:tint="@color/azul_fin" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtNumMovimientos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/entradas_salidas"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/txtNumMovimientosSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="@string/traslados_entre_locales"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_naranja"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/cardExistencias"
+                android:layout_width="match_parent"
+                android:layout_height="108dp"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="22dp"
+                    android:background="@drawable/bg_grad_jade"
+                    android:elevation="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="34dp">
+
+                    <ImageView
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_circulo_blanco"
+                        android:importantForAccessibility="no"
+                        android:padding="16dp"
+                        android:src="@drawable/ic_buscar"
+                        app:tint="@color/jade" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtNumExistencias"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textColor="@color/blanco"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/existencias"
+                            android:textColor="@color/blanco"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/txtNumExistenciasSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:alpha="0.8"
+                            android:text="@string/unidades_en_local"
+                            android:textColor="@color/blanco"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_circulo_rosa"
+                    android:elevation="10dp"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_flechas"
+                    app:tint="@color/blanco" />
+            </FrameLayout>
+
             <FrameLayout
                 android:id="@+id/cardAlertas"
                 android:layout_width="match_parent"
-                android:layout_height="118dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="108dp"
+                android:layout_marginTop="14dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground">
@@ -348,11 +524,11 @@
                     android:paddingEnd="34dp">
 
                     <ImageView
-                        android:layout_width="76dp"
-                        android:layout_height="76dp"
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
                         android:background="@drawable/bg_circulo_blanco"
                         android:importantForAccessibility="no"
-                        android:padding="18dp"
+                        android:padding="16dp"
                         android:src="@drawable/ic_alerta"
                         app:tint="@color/rosa" />
 
@@ -369,7 +545,7 @@
                             android:layout_height="wrap_content"
                             android:text="0"
                             android:textColor="@color/blanco"
-                            android:textSize="36sp"
+                            android:textSize="30sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -381,10 +557,11 @@
                             android:textSize="15sp" />
 
                         <TextView
+                            android:id="@+id/txtContadorAlertasSub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:alpha="0.8"
-                            android:text="por reponer"
+                            android:text="@string/por_reponer"
                             android:textColor="@color/blanco"
                             android:textSize="12sp" />
                     </LinearLayout>

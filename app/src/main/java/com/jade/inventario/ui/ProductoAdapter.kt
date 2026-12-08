@@ -10,8 +10,9 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.jade.inventario.R
-import com.jade.inventario.data.Producto
-import com.jade.inventario.data.stockBajo
+import com.jade.inventario.dominio.Montos
+import com.jade.inventario.dominio.Origen
+import com.jade.inventario.dominio.Producto
 import com.jade.inventario.databinding.ItemProductoBinding
 
 /**
@@ -19,6 +20,7 @@ import com.jade.inventario.databinding.ItemProductoBinding
  * y muestran la etiqueta "Stock bajo" (Figura 4 del informe).
  */
 class ProductoAdapter(
+    private val localId: String,
     private val alTocar: (Producto) -> Unit
 ) : ListAdapter<Producto, ProductoAdapter.ViewHolder>(Diff) {
 
@@ -35,11 +37,15 @@ class ProductoAdapter(
 
         b.txtNombre.text = producto.nombre
         b.txtDetalle.text = ctx.getString(
-            R.string.detalle_producto, producto.codigo, producto.modelo, producto.tamano, producto.stockMinimo
+            R.string.detalle_producto, producto.codigo,
+            if (producto.origen == Origen.IMPORTADO) ctx.getString(R.string.importado) else ctx.getString(R.string.nacional),
+            Montos.soles(producto.precioUnidad), Montos.soles(producto.precioMayor), producto.stockMinimo
         )
-        b.txtStock.text = producto.stock.toString()
+        b.txtStock.text = producto.stockEn(localId).toString()
+        val otros = producto.stockTotal - producto.stockEn(localId)
+        b.txtOtrosLocales.text = ctx.getString(R.string.en_otros_locales, otros)
 
-        if (producto.stockBajo) {
+        if (producto.stockBajoEn(localId)) {
             b.tarjeta.setBackgroundResource(R.drawable.bg_tarjeta_alerta)
             b.imgIcono.setBackgroundResource(R.drawable.bg_circulo_rosa)
             ImageViewCompat.setImageTintList(b.imgIcono, ColorStateList.valueOf(ContextCompat.getColor(ctx, R.color.blanco)))

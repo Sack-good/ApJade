@@ -3,7 +3,6 @@ package com.jade.inventario.ui
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -11,23 +10,29 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.jade.inventario.R
+import com.jade.inventario.data.Carrito
 import com.jade.inventario.data.DatosEjemplo
-import com.jade.inventario.data.TipoMovimiento
+import com.jade.inventario.data.Repositorio
+import com.jade.inventario.data.Sesion
 import com.jade.inventario.databinding.ActivityMainBinding
+import com.jade.inventario.dominio.Montos
+import com.jade.inventario.dominio.Rol
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
 /**
- * Pantalla de inicio (Figura 1 del informe): cabecera con las entradas y salidas del día
- * y cuatro tarjetas de acceso, cada una con su número (la de alertas cuenta los productos por reponer).
+ * Pantalla de inicio: quién atiende, en qué local, lo vendido hoy y accesos a cada módulo.
+ * Los números se actualizan solos cuando otro vendedor registra algo (Firestore en tiempo real).
  */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private var observadores: List<Job> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // La cabecera azul llega hasta arriba, detrás de la hora y la batería.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
@@ -35,6 +40,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (!asegurarSesion()) return
 
         val paddingCabecera = binding.cabecera.paddingTop
         val paddingScroll = binding.scroll.paddingBottom
@@ -45,61 +51,150 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        binding.toolbar.inflateMenu(R.menu.menu_inicio)
-        binding.toolbar.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                R.id.accion_historial -> startActivity(Intent(this, HistorialActivity::class.java))
-                R.id.accion_ejemplo -> cargarEjemplo()
-            }
-            true
-        }
+        configurarMenu()
+        binding.txtLocal.setOnClickListener { elegirLocal() }
 
-        binding.cardProductos.setOnClickListener {
-            startActivity(Intent(this, ProductosActivity::class.java))
+        binding.cardVenta.setOnClickListener {
+            if (localActual.vende) startActivity(Intent(this, NuevaVentaActivity::class.java))
+            else aviso(getString(R.string.error_venta_en_almacen))
         }
-        binding.cardMovimientos.setOnClickListener {
-            startActivity(Intent(this, MovimientosActivity::class.java))
-        }
+        binding.cardVentas.setOnClickListener { startActivity(Intent(this, VentasActivity::class.java)) }
+        binding.cardProductos.setOnClickListener { startActivity(Intent(this, ProductosActivity::class.java)) }
+        binding.cardMovimientos.setOnClickListener { startActivity(Intent(this, MovimientosActivity::class.java)) }
         binding.cardExistencias.setOnClickListener {
             startActivity(ExistenciasActivity.intent(this, soloStockBajo = false))
         }
         binding.cardAlertas.setOnClickListener {
             startActivity(ExistenciasActivity.intent(this, soloStockBajo = true))
         }
+        mostrarLocal()
+    }
 
-        // Todos los números se actualizan solos cada vez que cambia la base de datos.
-        observar(dao.observarCantidadProductos()) { binding.txtNumProductos.text = it.toString() }
-        observar(dao.observarCantidadMovimientos()) { binding.txtNumMovimientos.text = it.toString() }
-        observar(dao.observarTotalUnidades()) { binding.txtNumExistencias.text = it.toString() }
-        observar(dao.contarStockBajo()) { cantidad ->
-            binding.txtContadorAlertas.text = cantidad.toString()
-            binding.cardAlertas.contentDescription = getString(R.string.alertas_stock_bajo) + ": " + cantidad
-        }
+    override fun onResume() {
+        super.onResume()
+        if (Sesion.activa) refrescarCabecera()
+    }
 
-        val hoy = inicioDelDia()
-        observar(dao.observarUnidadesDesde(TipoMovimiento.ENTRADA, hoy)) {
-            binding.txtStatEntradas.text = it.toString()
-        }
-        observar(dao.observarUnidadesDesde(TipoMovimiento.SALIDA, hoy)) {
-            binding.txtStatSalidas.text = it.toString()
+    private fun refrescarCabecera() {
+        binding.txtNumCarrito.text = Carrito.unidades.toString()
+        binding.toolbar.title = Sesion.empresa?.nombreComercial?.ifBlank { null } ?: getString(R.string.app_name)
+    }
+
+    private fun configurarMenu() {
+        binding.toolbar.inflateMenu(R.menu.menu_inicio)
+        val esAdmin = usuarioActual.rol == Rol.ADMIN
+        binding.toolbar.menu.findItem(R.id.accion_usuarios).isVisible = esAdmin
+        binding.toolbar.menu.findItem(R.id.accion_empresa).isVisible = esAdmin
+        binding.toolbar.menu.findItem(R.id.accion_ejemplo).isVisible = esAdmin
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                R.id.accion_historial -> startActivity(Intent(this, HistorialActivity::class.java))
+                R.id.accion_cambios -> startActivity(Intent(this, CambiosActivity::class.java))
+                R.id.accion_usuarios -> startActivity(Intent(this, UsuariosActivity::class.java))
+                R.id.accion_empresa -> startActivity(EmpresaActivity.intent(this))
+                R.id.accion_ejemplo -> cargarEjemplo()
+                R.id.accion_salir -> salir()
+            }
+            true
         }
     }
 
-    private fun inicioDelDia(): Long = Calendar.getInstance().apply {
+    private fun mostrarLocal() {
+        val u = usuarioActual
+        val local = localActual
+        binding.txtUsuario.text = getString(R.string.usuario_rol, u.nombre, u.rol.etiqueta)
+        binding.txtLocal.text = if (u.rol.puedeAutorizar) getString(R.string.local_cambiable, local.nombre) else local.nombre
+        binding.cardVenta.alpha = if (local.vende) 1f else 0.5f
+
+        // Vuelve a observar los datos del local elegido.
+        observadores.forEach { it.cancel() }
+        val hoy = inicioDelDia()
+        observadores = listOf(
+            lifecycleScope.launch {
+                Repositorio.observarProductos().collectSeguro { productos ->
+                    binding.txtNumProductos.text = productos.size.toString()
+                    binding.txtNumExistencias.text = productos.sumOf { it.stockEn(local.id) }.toString()
+                    binding.txtContadorAlertas.text = productos.count { it.stockBajoEn(local.id) }.toString()
+                }
+            },
+            lifecycleScope.launch {
+                Repositorio.observarMovimientos(limite = 1000).collectSeguro { movs ->
+                    binding.txtNumMovimientos.text = movs.count { it.localId == local.id && it.fecha >= hoy }.toString()
+                }
+            },
+            lifecycleScope.launch {
+                Repositorio.observarVentasDesde(hoy).collectSeguro { ventas ->
+                    val delLocal = ventas.filter { it.localId == local.id }
+                    binding.txtStatVentas.text = Montos.soles(delLocal.sumOf { it.total })
+                    binding.txtStatComprobantes.text = delLocal.size.toString()
+                    binding.txtNumVentas.text = delLocal.size.toString()
+                }
+            }
+        )
+        binding.txtNumMovimientosSub.text = getString(R.string.movimientos_hoy)
+    }
+
+    private suspend fun <T> kotlinx.coroutines.flow.Flow<T>.collectSeguro(accion: (T) -> Unit) {
+        try {
+            collect { accion(it) }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            aviso(mensajeError(e))
+        }
+    }
+
+    /** Encargados y administrador pueden cambiar de local; el vendedor trabaja en su tienda. */
+    private fun elegirLocal() {
+        if (!usuarioActual.rol.puedeAutorizar) return
+        val locales = Sesion.locales
+        val nombres = locales.map { "${it.nombre} (${it.tipo.etiqueta})" }.toTypedArray()
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.elegir_local)
+            .setSingleChoiceItems(nombres, locales.indexOfFirst { it.id == Sesion.localActualId }) { d, i ->
+                if (locales[i].id != Sesion.localActualId) {
+                    Sesion.cambiarLocal(this, locales[i].id)
+                    Carrito.vaciar()
+                    mostrarLocal()
+                    refrescarCabecera()
+                }
+                d.dismiss()
+            }
+            .show()
+    }
+
+    private fun inicioDelDia() = Calendar.getInstance().apply {
         set(Calendar.HOUR_OF_DAY, 0)
         set(Calendar.MINUTE, 0)
         set(Calendar.SECOND, 0)
         set(Calendar.MILLISECOND, 0)
-    }.timeInMillis
+    }.time
 
     private fun cargarEjemplo() {
         lifecycleScope.launch {
-            if (dao.contarProductos() > 0) {
-                Toast.makeText(this@MainActivity, R.string.ejemplo_no_vacio, Toast.LENGTH_LONG).show()
-                return@launch
+            try {
+                if (Repositorio.contarProductos() > 0) {
+                    aviso(getString(R.string.ejemplo_no_vacio))
+                    return@launch
+                }
+                DatosEjemplo.cargar(usuarioActual)
+                aviso(getString(R.string.ejemplo_cargado))
+            } catch (e: Exception) {
+                aviso(mensajeError(e))
             }
-            DatosEjemplo.productos.forEach { dao.registrarProducto(it) }
-            Toast.makeText(this@MainActivity, R.string.ejemplo_cargado, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun salir() {
+        MaterialAlertDialogBuilder(this)
+            .setMessage(R.string.confirmar_salir)
+            .setNegativeButton(R.string.cancelar, null)
+            .setPositiveButton(R.string.cerrar_sesion) { _, _ ->
+                Carrito.vaciar()
+                Sesion.cerrar()
+                startActivity(Intent(this, LoginActivity::class.java))
+                finish()
+            }
+            .show()
     }
 }

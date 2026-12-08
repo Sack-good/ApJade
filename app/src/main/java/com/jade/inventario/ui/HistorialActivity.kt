@@ -11,12 +11,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.jade.inventario.R
-import com.jade.inventario.data.MovimientoConProducto
-import com.jade.inventario.data.TipoMovimiento
+import com.jade.inventario.data.MovimientoRegistro
+import com.jade.inventario.data.Repositorio
+import com.jade.inventario.dominio.ReglasStock
 import com.jade.inventario.databinding.ActivityHistorialBinding
 import com.jade.inventario.databinding.ItemMovimientoBinding
 import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 /** Historial de todas las entradas y salidas, de la más reciente a la más antigua. */
@@ -28,20 +28,21 @@ class HistorialActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHistorialBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        if (!asegurarSesion()) return
         configurarToolbar(binding.toolbar)
 
         val adapter = MovimientoAdapter()
         binding.lista.layoutManager = LinearLayoutManager(this)
         binding.lista.adapter = adapter
 
-        observar(dao.observarHistorial()) { movimientos ->
+        observar(Repositorio.observarMovimientos()) { movimientos ->
             adapter.submitList(movimientos)
             binding.txtVacio.visibility = if (movimientos.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 
     private class MovimientoAdapter :
-        ListAdapter<MovimientoConProducto, MovimientoAdapter.VH>(Diff) {
+        ListAdapter<MovimientoRegistro, MovimientoAdapter.VH>(Diff) {
 
         class VH(val b: ItemMovimientoBinding) : RecyclerView.ViewHolder(b.root)
 
@@ -53,14 +54,14 @@ class HistorialActivity : AppCompatActivity() {
         override fun onBindViewHolder(holder: VH, position: Int) {
             val m = getItem(position)
             val ctx = holder.b.root.context
-            val entrada = m.direccion == TipoMovimiento.ENTRADA
-            holder.b.txtProducto.text = "${m.nombreProducto} (${m.codigoProducto})"
+            val entrada = m.direccion == ReglasStock.ENTRADA
+            holder.b.txtProducto.text = "${m.nombre} (${m.codigo})"
             holder.b.txtTipo.text = buildString {
-                append(if (entrada) "Entrada" else "Salida")
-                append(" · ").append(m.tipo)
-                m.procedenciaDestino?.let { append(if (entrada) " · desde " else " · hacia ").append(it) }
+                append(m.localNombre).append(" · ").append(m.tipo)
+                m.detalle?.let { append(" · ").append(it) }
+                if (m.usuario.isNotEmpty()) append("\n").append(m.usuario)
             }
-            holder.b.txtFecha.text = formatoFecha.format(Date(m.fechaMillis))
+            holder.b.txtFecha.text = formatoFecha.format(m.fecha)
             holder.b.txtCantidad.text = (if (entrada) "+" else "−") + m.cantidad
             holder.b.txtCantidad.setTextColor(
                 ContextCompat.getColor(ctx, if (entrada) R.color.jade_inicio else R.color.naranja_inicio)
@@ -71,9 +72,9 @@ class HistorialActivity : AppCompatActivity() {
             )
         }
 
-        private object Diff : DiffUtil.ItemCallback<MovimientoConProducto>() {
-            override fun areItemsTheSame(a: MovimientoConProducto, b: MovimientoConProducto) = a.id == b.id
-            override fun areContentsTheSame(a: MovimientoConProducto, b: MovimientoConProducto) = a == b
+        private object Diff : DiffUtil.ItemCallback<MovimientoRegistro>() {
+            override fun areItemsTheSame(a: MovimientoRegistro, b: MovimientoRegistro) = a.id == b.id
+            override fun areContentsTheSame(a: MovimientoRegistro, b: MovimientoRegistro) = a == b
         }
     }
 }

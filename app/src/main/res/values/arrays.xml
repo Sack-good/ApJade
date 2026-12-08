@@ -25,14 +25,14 @@
     <string-array name="tipos_entrada">
         <item>Compra de importación</item>
         <item>Compra local</item>
-        <item>Devolución de cliente</item>
+        <item>Ajuste de inventario</item>
         <item>Otro</item>
     </string-array>
     <string-array name="tipos_salida">
-        <item>Venta al por menor</item>
-        <item>Venta al por mayor</item>
-        <item>Venta de exportación</item>
         <item>Producto dañado</item>
+        <item>Muestra o regalo</item>
+        <item>Ajuste de inventario</item>
+        <item>Venta de exportación</item>
         <item>Otro</item>
     </string-array>
 </resources>
