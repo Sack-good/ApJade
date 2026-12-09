@@ -11,4 +11,3 @@
 *.apk
 *.aab
 .kotlin/
-app/google-services.json

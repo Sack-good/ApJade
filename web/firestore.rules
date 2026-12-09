@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// Reglas de seguridad de Importaciones Jade.
+// Se publican con: npx firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function conSesion() { return request.auth != null; }
+    function ruta(c, id) { return /databases/$(database)/documents/$(c)/$(id); }
+    function perfil() { return get(ruta('usuarios', request.auth.uid)).data; }
+    function activo() { return conSesion() && exists(ruta('usuarios', request.auth.uid)) && perfil().activo == true; }
+    function esAdmin() { return activo() && perfil().rol == 'ADMIN'; }
+    function esEncargado() { return activo() && perfil().rol in ['ADMIN', 'ENCARGADO']; }
+    function sinEmpresa() { return !exists(ruta('empresa', 'config')); }
+    function soloCambia(campos) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(campos); }
+
+    // Datos del RUC. Se crean una sola vez, en la configuración inicial.
+    match /empresa/config {
+      allow read: if conSesion();
+      allow create: if conSesion() && sinEmpresa();
+      allow update: if esAdmin();
+    }
+
+    // Tiendas y almacenes. Los vendedores solo pueden avanzar los correlativos al vender.
+    match /locales/{id} {
+      allow read: if conSesion();
+      allow create: if esAdmin() || (conSesion() && sinEmpresa());
+      allow update: if esAdmin() || (activo() && soloCambia(['ultimoBoleta', 'ultimoFactura']));
+    }
+
+    // Cuentas. La primera persona se registra como administradora al configurar la empresa.
+    match /usuarios/{uid} {
+      allow read: if conSesion() && (request.auth.uid == uid || activo());
+      allow create: if esAdmin()
+        || (conSesion() && request.auth.uid == uid && sinEmpresa() && request.resource.data.rol == 'ADMIN');
+      allow update: if esAdmin();
+    }
+
+    // Productos: encargados gestionan datos y precios; todos mueven el stock (ventas, traslados).
+    match /productos/{id} {
+      allow read: if activo();
+      allow create, delete: if esEncargado();
+      allow update: if esEncargado() || (activo() && soloCambia(['stock']));
+    }
+
+    // Historial: solo se agrega, nunca se modifica ni se borra.
+    match /movimientos/{id} {
+      allow read, create: if activo();
+    }
+
+    // Comprobantes: no se anulan ni se borran. Solo se anota cuántas unidades se cambiaron.
+    match /ventas/{id} {
+      allow read, create: if activo();
+      allow update: if activo() && soloCambia(['cambiados']);
+    }
+
+    match /cambios/{id} {
+      allow read, create: if activo();
+    }
+  }
+}

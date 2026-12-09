@@ -78,13 +78,5 @@
             android:text="@string/unidades_corto"
             android:textColor="@color/texto_secundario"
             android:textSize="11sp" />
-
-        <TextView
-            android:id="@+id/txtOtrosLocales"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:textColor="@color/texto_secundario"
-            android:textSize="10sp" />
     </LinearLayout>
 </LinearLayout>

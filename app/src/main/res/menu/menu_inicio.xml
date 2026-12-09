@@ -3,14 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item android:id="@+id/accion_historial" android:title="@string/historial"
         android:icon="@drawable/ic_historial" app:showAsAction="ifRoom" />
-    <item android:id="@+id/accion_cambios" android:title="@string/cambios_producto"
-        app:showAsAction="never" />
-    <item android:id="@+id/accion_usuarios" android:title="@string/usuarios"
-        app:showAsAction="never" />
-    <item android:id="@+id/accion_empresa" android:title="@string/datos_empresa"
-        app:showAsAction="never" />
     <item android:id="@+id/accion_ejemplo" android:title="@string/cargar_ejemplo"
-        app:showAsAction="never" />
-    <item android:id="@+id/accion_salir" android:title="@string/cerrar_sesion"
         app:showAsAction="never" />
 </menu>

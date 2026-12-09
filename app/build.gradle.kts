@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.google.services)   // lee app/google-services.json (Firebase)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -12,8 +12,8 @@ android {
         applicationId = "com.jade.inventario"
         minSdk = 26          // Android 8.0 o superior
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0-demo"
+        versionCode = 1
+        versionName = "1.0"
     }
 
     buildTypes {
@@ -43,14 +43,10 @@ dependencies {
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Firebase (plan gratuito Spark): inicio de sesión y base de datos compartida entre tiendas
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)
-    implementation(libs.firebase.firestore)
-    implementation(libs.kotlinx.coroutines.play.services)
-
-    // Código QR del comprobante (formato SUNAT)
-    implementation(libs.zxing.core)
+    // Base de datos local SQLite con Room
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit)
 }

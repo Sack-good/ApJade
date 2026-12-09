@@ -34,11 +34,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/salida" />
-
-        <com.google.android.material.tabs.TabItem
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/traslado" />
     </com.google.android.material.tabs.TabLayout>
 
     <ScrollView
@@ -62,8 +57,7 @@
                     android:id="@+id/edtProducto"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="text"
-                    android:completionThreshold="1" />
+                    android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -96,20 +90,6 @@
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/edtTipo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="none" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilDestino"
-                style="@style/Jade.Campo.Desplegable"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/local_destino"
-                android:visibility="gone">
-
-                <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                    android:id="@+id/edtDestino"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none" />
