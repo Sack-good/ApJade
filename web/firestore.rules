@@ -43,9 +43,12 @@ service cloud.firestore {
       allow update: if esEncargado() || (activo() && soloCambia(['stock']));
     }
 
-    // Historial: solo se agrega, nunca se modifica ni se borra.
+    // Historial: solo se agrega, nunca se modifica ni se borra. El vendedor solo genera los
+    // movimientos de sus ventas y cambios; entradas, salidas manuales y traslados son del encargado.
     match /movimientos/{id} {
-      allow read, create: if activo();
+      allow read: if activo();
+      allow create: if esEncargado() || (activo() && request.resource.data.tipo in
+        ['Venta al por menor', 'Venta al por mayor', 'Cambio (devuelve cliente)', 'Cambio (se entrega)']);
     }
 
     // Comprobantes: no se anulan ni se borran. Solo se anota cuántas unidades se cambiaron.

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { observarMovimientos, observarProductos, observarVentasDesde } from '../datos/repositorio'
 import { Montos } from '../dominio/documentos'
-import { stockEn, type Movimiento, type Producto, type Venta } from '../dominio/modelos'
+import { puedeAutorizar, stockEn, type Movimiento, type Producto, type Venta } from '../dominio/modelos'
 import { ReglasStock } from '../dominio/reglas'
 import { useCarrito } from '../carrito'
 import { useListo } from '../sesion'
@@ -40,7 +40,7 @@ export default function Inicio() {
         <Acceso a="/productos" tono="naranja" icono="producto" numero={productos.length} titulo="Productos" sub="con sus dos precios" />
         <Acceso a="/existencias" tono="jade" icono="existencias" numero={unidades} titulo="Existencias" sub={`unidades en ${local.nombre}`} />
         <Acceso a="/existencias?bajo=1" tono="rosa" icono="alerta" numero={bajos} titulo="Stock bajo" sub="por reponer" />
-        <Acceso a="/movimientos" tono="azul" icono="movimientos" numero={movHoy} titulo="Entradas y salidas" sub="y traslados" />
+        {puedeAutorizar(usuario.rol) && <Acceso a="/movimientos" tono="azul" icono="movimientos" numero={movHoy} titulo="Entradas y salidas" sub="y traslados" />}
       </div>
     </div>
   )

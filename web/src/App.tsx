@@ -55,17 +55,18 @@ function FaltaConfiguracion() {
   )
 }
 
-const menu = [
+/** Quién ve cada opción: todos, encargado (y admin) o solo admin. */
+const menu: { ruta: string; icono: string; texto: string; nivel?: 'ENCARGADO' | 'ADMIN' }[] = [
   { ruta: '/', icono: 'inicio', texto: 'Inicio' },
   { ruta: '/venta', icono: 'venta', texto: 'Nueva venta' },
   { ruta: '/ventas', icono: 'comprobante', texto: 'Comprobantes' },
   { ruta: '/productos', icono: 'producto', texto: 'Productos y precios' },
   { ruta: '/existencias', icono: 'existencias', texto: 'Existencias' },
-  { ruta: '/movimientos', icono: 'movimientos', texto: 'Entradas, salidas y traslados' },
-  { ruta: '/historial', icono: 'historial', texto: 'Historial' },
+  { ruta: '/movimientos', icono: 'movimientos', texto: 'Entradas, salidas y traslados', nivel: 'ENCARGADO' },
+  { ruta: '/historial', icono: 'historial', texto: 'Historial', nivel: 'ENCARGADO' },
   { ruta: '/cambios', icono: 'cambio', texto: 'Cambios de producto' },
-  { ruta: '/usuarios', icono: 'usuarios', texto: 'Usuarios', soloAdmin: true },
-  { ruta: '/empresa', icono: 'empresa', texto: 'Datos de la empresa', soloAdmin: true }
+  { ruta: '/usuarios', icono: 'usuarios', texto: 'Usuarios', nivel: 'ADMIN' },
+  { ruta: '/empresa', icono: 'empresa', texto: 'Datos de la empresa', nivel: 'ADMIN' }
 ]
 
 /** Estructura de la app: menú lateral (en celular se abre con el botón ☰) y contenido. */
@@ -75,6 +76,8 @@ function Marco() {
   const { pathname } = useLocation()
   const usuario = s.usuario!
   const esAdmin = usuario.rol === 'ADMIN'
+  const esEncargado = puedeAutorizar(usuario.rol)
+  const permitido = (n?: 'ENCARGADO' | 'ADMIN') => !n || (n === 'ADMIN' ? esAdmin : esEncargado)
   const titulo = menu.find(m => m.ruta === pathname)?.texto ?? 'Importaciones Jade'
 
   return (
@@ -89,7 +92,7 @@ function Marco() {
           </div>
         </div>
         <nav>
-          {menu.filter(m => !m.soloAdmin || esAdmin).map(m => (
+          {menu.filter(m => permitido(m.nivel)).map(m => (
             <NavLink key={m.ruta} to={m.ruta} end={m.ruta === '/'}>
               <Icono nombre={m.icono} /> {m.texto}
             </NavLink>
@@ -118,8 +121,8 @@ function Marco() {
             <Route path="/cambio/:id" element={<Cambio />} />
             <Route path="/productos" element={<Productos />} />
             <Route path="/existencias" element={<Existencias />} />
-            <Route path="/movimientos" element={<Movimientos />} />
-            <Route path="/historial" element={<Historial />} />
+            {esEncargado && <Route path="/movimientos" element={<Movimientos />} />}
+            {esEncargado && <Route path="/historial" element={<Historial />} />}
             <Route path="/cambios" element={<Cambios />} />
             {esAdmin && <Route path="/usuarios" element={<Usuarios />} />}
             {esAdmin && <Route path="/empresa" element={<Configuracion />} />}

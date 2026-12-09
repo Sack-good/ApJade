@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { observarVentas } from '../datos/repositorio'
 import { Montos } from '../dominio/documentos'
-import { DOCUMENTOS, METODOS_PAGO, type Venta } from '../dominio/modelos'
+import { DOCUMENTOS, puedeAutorizar, METODOS_PAGO, type Venta } from '../dominio/modelos'
 import { useListo } from '../sesion'
 import { Cargando, Pildora, Vacio } from '../ui/Componentes'
 import { inicioDelDia, useEnVivo } from '../ui/hooks'
@@ -11,7 +11,8 @@ const fmt = (d: Date) => d.toLocaleString('es-PE', { day: '2-digit', month: '2-d
 
 /** Comprobantes emitidos (boletas y facturas). Las ventas no se anulan. */
 export default function Ventas() {
-  const { local } = useListo()
+  const { local, usuario } = useListo()
+  const verTodos = puedeAutorizar(usuario.rol)
   const navegar = useNavigate()
   const [todos, setTodos] = useState(false)
   const [texto, setTexto] = useState('')
@@ -28,10 +29,10 @@ export default function Ventas() {
         {' '}({todos ? 'todos los locales' : local.nombre})</div>
       <div className="acciones">
         <input className="buscador" placeholder="Buscar por número, cliente, DNI/RUC o vendedor" value={texto} onChange={e => setTexto(e.target.value)} />
-        <div className="segmentos" role="group">
+        {verTodos && <div className="segmentos" role="group">
           <button className={!todos ? 'activo' : ''} onClick={() => setTodos(false)}>{local.nombre}</button>
           <button className={todos ? 'activo' : ''} onClick={() => setTodos(true)}>Todos</button>
-        </div>
+        </div>}
       </div>
       {cargando ? <Cargando /> : lista.length === 0 ? <Vacio>Todavía no hay comprobantes.</Vacio> : (
         <div className="tabla-envoltura">

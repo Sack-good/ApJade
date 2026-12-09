@@ -20,7 +20,7 @@ export default function Usuarios() {
   return (
     <div>
       <div className="acciones">
-        <p className="ayuda">Encargados gestionan productos e inventario. Vendedores venden en su tienda.</p>
+        <p className="ayuda">Administrador: todo, incluidos usuarios y datos de la empresa. Encargado: productos, precios, entradas, salidas, traslados e historial en todos los locales. Vendedor: vende, emite comprobantes y registra cambios solo en su tienda; ve precios y existencias sin poder modificarlos.</p>
         <button className="boton" onClick={() => setEditando('nuevo')}><Icono nombre="mas" /> Agregar usuario</button>
       </div>
       {cargando ? <Cargando /> : (
